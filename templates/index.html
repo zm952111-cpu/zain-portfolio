@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zain | Premium Portfolio & AI Assistant</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Main Layout Wrapper */
+        .main-wrapper {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* LEFT SIDE: PORTFOLIO SHOWCASE */
+        .portfolio-container {
+            flex: 1.2;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        .profile-header h1 {
+            font-size: 3em;
+            background: linear-gradient(to right, #3b82f6, #a855f7, #f43f5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+        .profile-header p {
+            color: #94a3b8;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 25px;
+            background: rgba(17, 30, 54, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .section h2 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #3b82f6;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            background: rgba(22, 37, 66, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(35, 62, 111, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #a855f7;
+        }
+        .card-title {
+            font-weight: bold;
+            color: #10b981;
+            margin-bottom: 8px;
+        }
+        .tag {
+            display: inline-block;
+            background: #1e293b;
+            color: #3b82f6;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin: 4px;
+            font-weight: bold;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* RIGHT SIDE: ANIMATED NEON CHATBOX SPACE */
+        .chat-workspace {
+            flex: 0.8;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(2, 6, 23, 0.4);
+            position: relative;
+        }
+        
+        /* Neon Glow Box Wrapper */
+        .chat-container {
+            width: 100%;
+            max-width: 420px;
+            height: 85vh;
+            background: #0b1329;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 2px solid #3b82f6;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.4), inset 0 0 15px rgba(168, 85, 247, 0.2);
+        }
+
+        /* 🤖 ANIMATION CHARACTER (FLOATING ROBOT) */
+        .avatar-container {
+            background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 2px solid rgba(168, 85, 247, 0.4);
+            position: relative;
+        }
+        .robot-character {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #a855f7 #2563eb);
+            border-radius: 50px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            border: 3px solid #00f2fe;
+            box-shadow: 0 0 15px #00f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Robot Eyes Animation */
+        .robot-character::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #00f2fe;
+            border-radius: 50%;
+            position: absolute;
+            left: 12px;
+            top: 18px;
+            box-shadow: 16px 0 0 #00f2fe;
+            animation: blink 4s infinite;
+        }
+        /* Robot Antenna */
+        .robot-character::after {
+            content: '';
+            width: 4px;
+            height: 10px;
+            background: #a855f7;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            border-radius: 2px;
+        }
+        .chat-title {
+            margin-top: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #00f2fe;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+
+        /* Chat Display Messages Body */
+        .chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: linear-gradient(180deg, #0b1329 0%, #050a14 100%);
+        }
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            line-height: 1.4;
+            font-size: 0.95em;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .bot-msg {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            color: #ffffff;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .user-msg {
+            background: linear-gradient(135deg, #6b21a8 0%, #a855f7 100%);
+            color: #ffffff;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);
+        }
+
+        /* Neon Input Field Area */
+        .input-area {
+            display: flex;
+            padding: 15px;
+            background-color: #0f172a;
+            border-top: 2px solid rgba(59, 130, 246, 0.3);
+        }
+        .input-area input {
+            flex: 1;
+            background-color: #020617;
+            border: 1px solid #233e6f;
+            border-radius: 8px;
+            color: white;
+            padding: 12px;
+            font-size: 0.95em;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .input-area input:focus {
+            border-color: #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+        }
+        .input-area button {
+            background: linear-gradient(135deg, #2563eb 0%, #a855f7 100%);
+            color: white;
+            border: none;
+            padding: 0 22px;
+            margin-left: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+            transition: all 0.3s ease;
+        }
+        .input-area button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px #00f2fe;
+        }
+
+        /* 🎥 ANIMATIONS DECLARATIONS */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        @keyframes blink {
+            0%, 45%, 55%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.1); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Zoom/Screen Optimization */
+        @media (max-width: 950px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+            .chat-workspace {
+                padding: 30px 20px;
+            }
+            .chat-container {
+                height: 75vh;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="portfolio-container">
+            <div class="profile-header">
+                <h1>ZAIN</h1>
+                <p>Undergraduate Developer & Content Creator</p>
+            </div>
+
+            <div class="section">
+                <h2>💻 Technical & Coding Skills</h2>
+                <div>
+                    <span class="tag">Python</span>
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Game Logic Development</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎨 Creative Work Showcase</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">Graphic Designing</div>
+                        <p style="font-size: 0.9em; color: #94a3b8;">Design systems in Adobe Illustrator, Photoshop, and Canva for creating premium stream overlays, layouts, and channel logos.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Video Automation</div>
+                        <p style="font-size: 0.9em; color: #94a3b8;">High-retention video editing using tools like CapCut and VN Editor for short-form content scaling.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎬 YouTube Channels</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">🔴 Zainify</div>
+                        <p style="font-size: 0.9em; color: #94a3b8;">Gaming walks, streams (Minecraft, GTA Vice City), and vlogging channel.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">🎬 Story Swipe</div>
+                        <p style="font-size: 0.9em; color: #94a3b8;">AI storytelling automated workflows with consistent high-quality visuals and narration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎓 Education & Profile</h2>
+                <p style="font-size: 0.95em; color: #cbd5e1; line-height: 1.6;">Currently pursuing <strong>B.A. History Major</strong> at <strong>R.K. College, Madhubani (Bihar)</strong>. Interested in core programming, desktop game frameworks, and language exchanging platforms to connect internationally.</p>
+            </div>
+        </div>
+
+        <div class="chat-workspace">
+            <div class="chat-container">
+                <div class="avatar-container">
+                    <div class="robot-character"></div>
+                    <div class="chat-title">Zain's Cyber Avatar</div>
+                </div>
+                
+                <div class="chat-box" id="chatBox">
+                    <div class="message bot-msg">Hello Master Zain's Guest! Main unka core-neon AI companion hoon. Mujhse unke baare mein jo marzi poocho! ⚡🌌</div>
+                </div>
+                <div class="input-area">
+                    <input type="text" id="userInput" placeholder="Zain ke baare mein kuch bhi poochein..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    async function sendMessage() {
+        const inputField = document.getElementById('userInput');
+        const messageText = inputField.value.trim();
+        
+        if (messageText === '') return;
+
+        const chatBox = document.getElementById('chatBox');
+
+        // Append User Message (Purple Glow Layout)
+        const userDiv = document.createElement('div');
+        userDiv.className = 'message user-msg';
+        userDiv.innerText = messageText;
+        chatBox.appendChild(userDiv);
+        
+        inputField.value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message: messageText })
+            });
+
+            const data = await response.json();
+
+            // Append Bot Response (Blue Glow Layout)
+            const botDiv = document.createElement('div');
+            botDiv.className = 'message bot-msg';
+            botDiv.innerText = data.response;
+            chatBox.appendChild(botDiv);
+            
+        } catch (error) {
+            const botDiv = document.createElement('div');
+            botDiv.className = 'message bot-msg';
+            botDiv.innerText = "Connection lost! Server bache ko check kijiye master.";
+            chatBox.appendChild(botDiv);
+        }
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
